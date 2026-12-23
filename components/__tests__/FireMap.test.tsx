@@ -20,9 +20,9 @@ describe('FireMap', () => {
   it('toggles a layer off when its button is clicked', () => {
     render(<FireMap />)
     const btn = screen.getByRole('button', { name: /Fire Hotspots/i })
-    expect(btn).toHaveClass('opacity-100')
+    expect(btn).toHaveAttribute('aria-pressed', 'true')
     fireEvent.click(btn)
-    expect(btn).toHaveClass('opacity-40')
+    expect(btn).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('toggles a layer back on when clicked again', () => {
@@ -30,7 +30,7 @@ describe('FireMap', () => {
     const btn = screen.getByRole('button', { name: /Fire Hotspots/i })
     fireEvent.click(btn)
     fireEvent.click(btn)
-    expect(btn).toHaveClass('opacity-100')
+    expect(btn).toHaveAttribute('aria-pressed', 'true')
   })
 
   it('renders the year range slider', () => {

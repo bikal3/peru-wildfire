@@ -17,7 +17,7 @@ jest.mock('@/lib/constants', () => ({
 describe('RegionalTable', () => {
   it('renders the section heading', () => {
     render(<RegionalTable year={null} />)
-    expect(screen.getByRole('heading', { name: /Regional Fire Ranking/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Where the fires concentrate/i })).toBeInTheDocument()
   })
 
   it('shows top all-years district (Puerto Inca) when year is null', () => {
