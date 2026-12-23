@@ -1,25 +1,27 @@
 'use client'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
+import SectionHeader from './SectionHeader'
+import MonthlySeasonalityChart from './MonthlySeasonalityChart'
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 const CHARTS = [
   {
     title: 'Annual Fire Trend',
-    caption: 'Total hotspots per year · NASA FIRMS',
+    caption: 'Detections per year · linear trend +219 fires / yr',
     src: `${BASE}/charts/annual_fire_trend.png`,
     alt: 'Bar chart showing annual fire hotspot counts for Peru',
   },
   {
     title: 'Year × Month Heatmap',
-    caption: 'Fire intensity by year and month · 2000–2024',
+    caption: 'Detections by year and month · peak Sep 2024 (6,242)',
     src: `${BASE}/charts/fire_year_month_heatmap.png`,
     alt: 'Heatmap showing fire hotspot counts by year and month',
   },
   {
     title: 'Seasonal Decomposition',
-    caption: 'STL trend · seasonal · residual components',
+    caption: 'STL: observed · trend · seasonal · residual',
     src: `${BASE}/charts/monthly_fire_decomposition.png`,
     alt: 'STL decomposition plot of monthly fire time series',
   },
@@ -36,32 +38,30 @@ function Lightbox({ chart, onClose }: { chart: Chart; onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={chart.title}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-char/85 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative bg-white rounded-xl shadow-2xl max-w-4xl w-full overflow-hidden"
+        className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-paper shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative w-full h-[70vh]">
-          <Image
-            src={chart.src}
-            alt={chart.alt}
-            fill
-            className="object-contain p-4"
-            unoptimized
-          />
+        <div className="relative h-[70vh] w-full bg-white">
+          <Image src={chart.src} alt={chart.alt} fill className="object-contain p-4" unoptimized />
         </div>
-        <div className="px-6 py-4 border-t border-gray-100 flex justify-between items-center">
+        <div className="flex items-center justify-between gap-4 border-t border-line px-6 py-4">
           <div>
-            <h3 className="text-sm font-semibold text-gray-800">{chart.title}</h3>
-            <p className="text-xs text-gray-500 mt-0.5">{chart.caption}</p>
+            <h3 className="font-display text-lg font-medium text-ink">{chart.title}</h3>
+            <p className="font-mono text-[11px] text-ink-faint">{chart.caption}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-xs text-gray-400 hover:text-gray-700 border border-gray-200 rounded px-3 py-1"
+            autoFocus
+            className="rounded-full border border-line px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-ink-soft hover:border-ink hover:text-ink"
           >
-            Close ✕
+            Close · Esc
           </button>
         </div>
       </div>
@@ -73,30 +73,48 @@ export default function ChartGrid() {
   const [active, setActive] = useState<Chart | null>(null)
 
   return (
-    <section className="px-8 py-10 bg-gray-50 border-t border-green-100">
-      <h2 className="text-xl font-semibold text-green-900 mb-6">Temporal Analysis</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {CHARTS.map((chart) => (
-          <div
-            key={chart.title}
-            className="bg-white rounded-lg border border-green-100 overflow-hidden shadow-sm cursor-zoom-in hover:shadow-md transition-shadow"
-            onClick={() => setActive(chart)}
-          >
-            <div className="relative w-full h-48">
-              <Image
-                src={chart.src}
-                alt={chart.alt}
-                fill
-                className="object-contain p-2"
-                unoptimized
-              />
-            </div>
-            <div className="px-4 py-3">
-              <h3 className="text-sm font-semibold text-gray-800">{chart.title}</h3>
-              <p className="text-xs text-gray-500 mt-1">{chart.caption}</p>
-            </div>
-          </div>
-        ))}
+    <section id="seasons" className="scroll-mt-8 border-t border-line bg-paper-2/50">
+      <div className="mx-auto max-w-6xl px-5 py-24 md:px-8">
+        <SectionHeader index="04" kicker="Seasons" title={<>Temporal Analysis</>}>
+          Peru&rsquo;s fires follow the austral dry season almost to the week. Three quarters of all
+          detections land in August and September, when land is cleared and burned for agriculture.
+        </SectionHeader>
+
+        <div className="mb-6 rounded-2xl border border-line bg-paper p-6 md:p-8">
+          <MonthlySeasonalityChart />
+        </div>
+
+        <p className="mb-4 max-w-3xl font-mono text-[11px] leading-relaxed text-ink-faint">
+          The figures below use the full national FIRMS record, not only detections on tree cover,
+          so their counts run higher than the map and statistics above. Click to enlarge.
+        </p>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {CHARTS.map((chart) => (
+            <button
+              key={chart.title}
+              type="button"
+              onClick={() => setActive(chart)}
+              className="group cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-paper text-left transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(21,17,14,0.5)]"
+            >
+              <div className="relative h-52 w-full bg-white">
+                <Image
+                  src={chart.src}
+                  alt={chart.alt}
+                  fill
+                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
+                  unoptimized
+                />
+              </div>
+              <div className="flex items-end justify-between gap-3 border-t border-line px-5 py-4">
+                <div>
+                  <h3 className="font-display text-lg font-medium text-ink">{chart.title}</h3>
+                  <p className="mt-0.5 font-mono text-[11px] text-ink-faint">{chart.caption}</p>
+                </div>
+                <span aria-hidden className="text-ink-faint transition-colors group-hover:text-ember">↗</span>
+              </div>
+            </button>
+          ))}
+        </div>
       </div>
 
       {active && <Lightbox chart={active} onClose={() => setActive(null)} />}

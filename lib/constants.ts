@@ -3,10 +3,10 @@
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 export const STATS = [
-  { value: '32,364', label: 'Fire Hotspots', color: '#e63946' },
-  { value: '1.0%', label: 'Inside Protected Areas', color: '#2d6a4f' },
-  { value: 'September', label: 'Peak Fire Month', color: '#e76f51' },
-  { value: '329', label: 'Hotspots in Protected Zones', color: '#457b9d' },
+  { value: '32,364', label: 'Forest fire detections', note: 'MODIS Terra & Aqua · Nov 2000 – Nov 2024' },
+  { value: '98.6%', label: 'Outside protected areas', note: '31,925 detections in unprotected forest' },
+  { value: '77%', label: 'Burn in Aug – Sep', note: 'September alone: 15,892 detections' },
+  { value: '2024', label: 'Most active year', note: '2,227 detections, the highest on record' },
 ]
 
 export const PERU_VIEW = {
@@ -20,26 +20,26 @@ export const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron'
 export const LAYERS = [
   {
     id: 'hotspots' as const,
-    label: '🔴 Fire Hotspots',
-    color: '#e63946',
+    label: 'Fire Hotspots',
+    color: '#d9480f',
     dataUrl: `${BASE}/data/fire_hotspots.geojson`,
   },
   {
     id: 'protected' as const,
-    label: '🟩 Protected Areas',
-    color: '#2d6a4f',
+    label: 'Protected Areas',
+    color: '#2f5d46',
     dataUrl: `${BASE}/data/protected_areas.geojson`,
   },
   {
     id: 'indigenous' as const,
-    label: '🟣 Indigenous Territories',
-    color: '#8338ec',
+    label: 'Indigenous Territories',
+    color: '#7048a8',
     dataUrl: `${BASE}/data/indigenous_territories.geojson`,
   },
   {
     id: 'boundary' as const,
-    label: '⬜ Country Boundary',
-    color: '#457b9d',
+    label: 'Country Boundary',
+    color: '#334155',
     dataUrl: `${BASE}/data/country_boundary.geojson`,
   },
 ] as const
@@ -47,20 +47,29 @@ export const LAYERS = [
 export type LayerId = (typeof LAYERS)[number]['id']
 
 export const SKILL_TAGS = [
-  '🗺️ GIS · QGIS · ArcGIS Pro',
-  '🛰️ MODIS · FIRMS · Sentinel-2',
-  '🐍 Python · Pandas · DBSCAN',
-  '📊 Spatial Analysis · Visualization',
+  'GIS · QGIS · ArcGIS Pro',
+  'MODIS · FIRMS · Sentinel-2',
+  'Python · GeoPandas · DBSCAN',
+  'Spatial analysis · Cartography',
 ]
 
 export const YEAR_RANGE = { min: 2000, max: 2024 }
 
 export const LAND_GOV_STATS = [
-  { type: 'Unprotected Forest',      count: 31925, pct: 98.6, color: '#6c757d' },
-  { type: 'National Protected Area', count: 329,   pct: 1.0,  color: '#2d6a4f' },
-  { type: 'Regional Conservation',   count: 105,   pct: 0.3,  color: '#457b9d' },
-  { type: 'Private Conservation',    count: 5,     pct: 0.0,  color: '#f4a261' },
+  { type: 'Unprotected Forest',      count: 31925, pct: '98.6%', color: '#d9480f' },
+  { type: 'National Protected Area', count: 329,   pct: '1.0%',  color: '#2f5d46' },
+  { type: 'Regional Conservation',   count: 105,   pct: '0.3%',  color: '#5b8a72' },
+  { type: 'Private Conservation',    count: 5,     pct: '<0.1%', color: '#a3b8a8' },
 ] as const
+
+// Detections inside named national protected areas (top 5 of 329)
+export const PROTECTED_AREA_HITS = [
+  { name: 'El Sira Communal Reserve', count: 175 },
+  { name: 'Tambopata National Reserve', count: 34 },
+  { name: 'Manu National Park', count: 18 },
+  { name: 'San Matías–San Carlos Protection Forest', count: 17 },
+  { name: 'Pacaya Samiria National Reserve', count: 10 },
+]
 
 export const ANNUAL_STATS: { year: number; hotspots: number; burnedArea: number }[] = [
   { year: 2001, hotspots: 28,   burnedArea: 320  },

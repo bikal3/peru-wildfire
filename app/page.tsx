@@ -18,10 +18,10 @@ export default function Home() {
       <Hero />
       <StatsBar />
       <FireMap onYearChange={setSelectedYear} />
+      <RegionalTable year={selectedYear} />
       <LandGovernanceChart />
       <ChartGrid />
       <BurnedAreaChart />
-      <RegionalTable year={selectedYear} />
       <Methodology />
       <Footer />
     </main>

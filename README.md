@@ -13,7 +13,7 @@ An interactive web dashboard visualising 24 years of fire hotspot and burned are
 - **Land governance breakdown** — distribution of fire hotspots across protected vs. unprotected land
 - **Monthly fire seasonality** — highlights the August–September dry-season peak
 - **Active fire hotspots vs. burned area** — dual-axis line chart comparing FIRMS and MODIS MCD64A1 (2001–2024)
-- **Regional fire ranking** — top-20 districts by hotspot count, filterable by year
+- **Regional fire ranking** — top-20 provinces by hotspot count, filterable by year
 
 ---
 
@@ -21,7 +21,7 @@ An interactive web dashboard visualising 24 years of fire hotspot and burned are
 
 | Dataset | Description | Provider |
 |---------|-------------|----------|
-| NASA FIRMS | Active fire hotspots (MODIS + VIIRS, 375 m–1 km) | NASA |
+| NASA FIRMS | Active fire hotspots (MODIS Collection 6.1, Terra & Aqua, 1 km) | NASA |
 | MODIS MCD64A1 | Monthly burned area polygons, Collection 6.1 | NASA / UMD |
 | Protected Areas | National protected area boundaries | SERNANP |
 | Indigenous Territories | Native community land boundaries | MINAM |
